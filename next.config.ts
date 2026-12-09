@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/routing/rewrite", destination: "/routing?via=rewrite" }];
   },
   images: {
+    qualities: [5, 50, 75, 95],
     remotePatterns: [
       {
         protocol: "https",

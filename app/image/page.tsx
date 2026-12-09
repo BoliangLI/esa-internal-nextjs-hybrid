@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import staticArchitecture from "../assets/static-architecture.png";
 import { T } from "../i18n/LocaleProvider";
+import { ImageComparisonLab } from "./ImageComparisonLab";
 import { ImageTelemetry } from "./ImageTelemetry";
 
 export const metadata: Metadata = {
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 
 const REMOTE_IMAGE_URL =
   "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png";
+const STATIC_ORIGINAL_BYTES = 846722;
+const PUBLIC_ORIGINAL_BYTES = 853227;
 
 export default function ImageOptimizationPage() {
   return (
@@ -73,7 +76,10 @@ export default function ImageOptimizationPage() {
             />
           </div>
           <div className="mt-auto">
-            <ImageTelemetry targetId="img-remote" />
+            <ImageTelemetry
+              targetId="img-remote"
+              originalLabel="1004 × 986px · PNG"
+            />
           </div>
         </article>
 
@@ -103,7 +109,11 @@ export default function ImageOptimizationPage() {
             />
           </div>
           <div className="mt-auto">
-            <ImageTelemetry targetId="img-static" />
+            <ImageTelemetry
+              targetId="img-static"
+              originalLabel="1280 × 800px · 847 KB PNG"
+              originalBytes={STATIC_ORIGINAL_BYTES}
+            />
           </div>
         </article>
 
@@ -134,10 +144,16 @@ export default function ImageOptimizationPage() {
             />
           </div>
           <div className="mt-auto">
-            <ImageTelemetry targetId="img-relative" />
+            <ImageTelemetry
+              targetId="img-relative"
+              originalLabel="1280 × 800px · 853 KB PNG"
+              originalBytes={PUBLIC_ORIGINAL_BYTES}
+            />
           </div>
         </article>
       </section>
+
+      <ImageComparisonLab />
 
       <section className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
