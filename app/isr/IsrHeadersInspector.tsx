@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 
 const PRIMARY_CACHE_HEADERS = [
+  "x-site-cache-status",
+  "x-nextjs-cache",
   "x-esa-cache",
-  "x-esa-edge",
   "age",
   "cache-control",
   "cdn-cache-control",
@@ -13,11 +14,10 @@ const PRIMARY_CACHE_HEADERS = [
   "etag",
   "vary",
   "date",
-  "server-timing",
 ] as const;
 
 const EXTRA_HEADER_PATTERN =
-  /^(?:x-esa-|x-nextjs-|x-cache|x-vercel-cache|last-modified$|expires$|pragma$)/i;
+  /^(?:x-esa-|x-nextjs-|x-site-cache|x-swift-|ali-swift-|x-cache|x-vercel-cache|server-timing$|last-modified$|expires$|pragma$)/i;
 
 interface HeaderRow {
   name: string;
@@ -76,11 +76,13 @@ export function IsrHeadersInspector({
     setError(null);
     const start = performance.now();
     try {
-      const target = targetPath ?? window.location.pathname;
+      const path = targetPath ?? window.location.pathname;
+      const target =
+        path === window.location.pathname ? path + window.location.search : path;
       const res = await fetch(target, {
         method: "GET",
         cache: "no-store",
-        credentials: "omit",
+        credentials: "same-origin",
         headers: {
           Accept:
             "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -94,6 +96,13 @@ export function IsrHeadersInspector({
       const dataId = html.match(/data-isr-data-id="([^"]+)"/)?.[1] ?? null;
       const generatedAt =
         html.match(/data-isr-generated-at="([^"]+)"/)?.[1] ?? null;
+      const edgeCache = res.headers.get("x-site-cache-status");
+      const originCache =
+        res.headers.get("x-nextjs-cache") ?? res.headers.get("x-esa-cache");
+      const cacheStatus =
+        edgeCache && originCache
+          ? `${edgeCache} / ${originCache}`
+          : (edgeCache ?? originCache);
 
       seqRef.current += 1;
       const record: ProbeRecord = {
@@ -106,7 +115,7 @@ export function IsrHeadersInspector({
         generatedAt,
         headers,
         summary: {
-          esaCache: res.headers.get("x-esa-cache"),
+          esaCache: cacheStatus,
           age: res.headers.get("age"),
           cacheControl: res.headers.get("cache-control"),
           cdnCacheControl: res.headers.get("cdn-cache-control"),
@@ -254,7 +263,7 @@ export function IsrHeadersInspector({
                   <th className="py-1.5 pr-3">#</th>
                   <th className="py-1.5 pr-3">UTC</th>
                   <th className="py-1.5 pr-3">Snapshot</th>
-                  <th className="py-1.5 pr-3">X-ESA-Cache</th>
+                  <th className="py-1.5 pr-3">Cache (L1 / L2)</th>
                   <th className="py-1.5 pr-3">Age</th>
                   <th className="py-1.5 pr-3">Cache-Control</th>
                   <th className="py-1.5 text-right">RTT</th>

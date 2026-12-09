@@ -145,7 +145,7 @@ export const en = {
   "isr.verify.noteSuffix": " to test full cache behavior locally.",
   "isr.inspector.heading": "Live Cache Response Headers",
   "isr.inspector.subtitle":
-    "Fetches GET /isr (anonymous, bypassing browser cache) and prints cache-related HTTP response headers here and to the browser console.",
+    "Fetches GET /isr (same-origin, bypassing browser cache) and prints cache-related HTTP response headers here and to the browser console.",
   "isr.inspector.probeButton": "Fetch /isr Headers",
   "isr.inspector.probing": "Probing...",
   "isr.inspector.clear": "Clear",
@@ -417,7 +417,7 @@ export const zh: Record<MessageKey, string> = {
   "isr.verify.noteSuffix": " 以在本地验证完整缓存行为。",
   "isr.inspector.heading": "实时缓存响应头调试",
   "isr.inspector.subtitle":
-    "发起匿名 GET /isr 请求（绕过浏览器本地缓存），在下方及浏览器 Console 中打印每次请求的缓存相关响应头。",
+    "发起同源 GET /isr 请求（绕过浏览器本地缓存），在下方及浏览器 Console 中打印每次请求的缓存相关响应头。",
   "isr.inspector.probeButton": "探测 /isr 响应头",
   "isr.inspector.probing": "探测中...",
   "isr.inspector.clear": "清空",
