@@ -237,7 +237,7 @@ export const en = {
   "image.quality.eyebrow": "SAME-IMAGE QUALITY COMPARISON",
   "image.quality.heading": "Quality Effect (q=5 vs q=50 vs q=95)",
   "image.quality.desc":
-    "Same 1280 × 800 source resized to 640 × 400 across three quality tiers configured in next.config.ts images.qualities, rendered at raw pixel dimensions.",
+    "Same 1280 × 800 source resized to 256 × 160 across three quality tiers configured in next.config.ts images.qualities, placed side by side at raw pixel dimensions.",
   "image.quality.zoomOff": "1× Normal",
   "image.quality.zoomOn": "2.5× Detail Zoom",
   "image.quality.tierLow": "Low · quality=5",
@@ -527,7 +527,7 @@ export const zh: Record<MessageKey, string> = {
   "image.quality.eyebrow": "同图质量压缩对比",
   "image.quality.heading": "质量对比（q=5 vs q=50 vs q=95）",
   "image.quality.desc":
-    "同一张 1280 × 800 原图统一缩放为 640 × 400，通过 next.config.ts images.qualities 对比三档压缩质量，按真实像素尺寸直接渲染。",
+    "同一张 1280 × 800 原图统一缩放为 256 × 160，通过 next.config.ts images.qualities 并排对比三档压缩质量，按真实像素尺寸直接渲染。",
   "image.quality.zoomOff": "1× 正常视图",
   "image.quality.zoomOn": "2.5× 细节放大",
   "image.quality.tierLow": "低质量 · quality=5",

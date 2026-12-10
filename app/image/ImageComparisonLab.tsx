@@ -103,11 +103,11 @@ export function ImageComparisonLab() {
           {t("image.quality.desc")}
         </p>
 
-        <div className="mt-5 space-y-5">
+        <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
           {QUALITY_VARIANTS.map((variant) => (
             <article
               key={variant.id}
-              className="rounded-xs border border-[var(--border)] bg-[var(--bg)] p-3"
+              className="min-w-0 rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2.5"
             >
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-semibold text-[var(--ink)]">
@@ -117,13 +117,13 @@ export function ImageComparisonLab() {
                   q={variant.quality}
                 </span>
               </div>
-              <div className="overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--surface)] p-2">
+              <div className="overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--surface)] p-1.5">
                 <ExactNextImage
                   id={variant.id}
                   src={staticArchitecture}
                   alt={`Architectural study compressed at quality ${variant.quality}`}
-                  width={640}
-                  height={400}
+                  width={256}
+                  height={160}
                   quality={variant.quality}
                 />
               </div>
