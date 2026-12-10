@@ -1,11 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import staticArchitecture from "../assets/static-architecture.png";
 import { useLocale } from "../i18n/LocaleProvider";
+import { ExactNextImage } from "./ExactNextImage";
 import { ImageTelemetry } from "./ImageTelemetry";
-
-const RAW_IMG_STYLE = { width: "auto", height: "auto", maxWidth: "none" } as const;
 
 const RESIZE_VARIANTS = [
   {
@@ -77,14 +75,13 @@ export function ImageComparisonLab() {
                 </span>
               </div>
               <div className="overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--surface)] p-2">
-                <Image
+                <ExactNextImage
                   id={variant.id}
                   src={staticArchitecture}
                   alt={`Resized architectural study (${variant.width} × ${variant.height})`}
                   width={variant.width}
                   height={variant.height}
                   quality={75}
-                  style={RAW_IMG_STYLE}
                 />
               </div>
               <div className="min-w-[220px]">
@@ -121,14 +118,13 @@ export function ImageComparisonLab() {
                 </span>
               </div>
               <div className="overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--surface)] p-2">
-                <Image
+                <ExactNextImage
                   id={variant.id}
                   src={staticArchitecture}
                   alt={`Architectural study compressed at quality ${variant.quality}`}
                   width={640}
                   height={400}
                   quality={variant.quality}
-                  style={RAW_IMG_STYLE}
                 />
               </div>
               <ImageTelemetry targetId={variant.id} />

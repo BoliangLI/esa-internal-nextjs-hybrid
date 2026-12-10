@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import staticArchitecture from "../assets/static-architecture.png";
 import { T } from "../i18n/LocaleProvider";
+import { ExactNextImage } from "./ExactNextImage";
 import { ImageComparisonLab } from "./ImageComparisonLab";
 import { ImageTelemetry } from "./ImageTelemetry";
 
@@ -11,8 +11,6 @@ export const metadata: Metadata = {
 
 const REMOTE_IMAGE_URL =
   "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png";
-
-const RAW_IMG_STYLE = { width: "auto", height: "auto", maxWidth: "none" } as const;
 
 export default function ImageOptimizationPage() {
   return (
@@ -64,14 +62,13 @@ export default function ImageOptimizationPage() {
             <T k="image.card1.desc3" />
           </p>
           <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
-            <Image
+            <ExactNextImage
               id="img-remote"
               src={REMOTE_IMAGE_URL}
               alt="Remote PNG image optimized by Next.js"
-              width={502}
-              height={493}
+              width={640}
+              height={629}
               quality={75}
-              style={RAW_IMG_STYLE}
             />
           </div>
           <ImageTelemetry targetId="img-remote" />
@@ -92,7 +89,7 @@ export default function ImageOptimizationPage() {
             <T k="image.card2.desc2" />
           </p>
           <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
-            <Image
+            <ExactNextImage
               id="img-static"
               src={staticArchitecture}
               alt="Statically imported architectural study optimized by Next.js"
@@ -100,7 +97,6 @@ export default function ImageOptimizationPage() {
               width={640}
               height={400}
               quality={75}
-              style={RAW_IMG_STYLE}
             />
           </div>
           <ImageTelemetry targetId="img-static" />
@@ -121,14 +117,13 @@ export default function ImageOptimizationPage() {
             <T k="image.card3.desc2" />
           </p>
           <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
-            <Image
+            <ExactNextImage
               id="img-relative"
               src="/images/public-horizon.png"
               alt="Public relative path horizon study optimized by Next.js"
               width={640}
               height={400}
               quality={75}
-              style={RAW_IMG_STYLE}
             />
           </div>
           <ImageTelemetry targetId="img-relative" />

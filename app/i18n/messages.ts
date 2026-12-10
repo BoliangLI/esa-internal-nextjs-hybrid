@@ -228,7 +228,7 @@ export const en = {
   "image.resize.eyebrow": "SAME-IMAGE RESIZE COMPARISON",
   "image.resize.heading": "Resize Effect (64px → 256px → 640px)",
   "image.resize.desc":
-    "Uses the same 1280 × 800 source PNG (847 KB) with three target widths (quality 75; next/image picks 1× or 2× srcSet by display DPR). Switch between Actual Size (1:1 CSS width) and Equal Width to compare physical dimensions and detail clarity.",
+    "Uses the same 1280 × 800 source PNG at three target widths (quality 75), rendered at raw pixel dimensions without CSS scaling.",
   "image.resize.modeActual": "Actual Size (1:1)",
   "image.resize.modeEqual": "Equal Width (Compare Clarity)",
   "image.resize.tier1": "Small · 64 × 40",
@@ -237,7 +237,7 @@ export const en = {
   "image.quality.eyebrow": "SAME-IMAGE QUALITY COMPARISON",
   "image.quality.heading": "Quality Effect (q=5 vs q=50 vs q=95)",
   "image.quality.desc":
-    "Same 1280 × 800 source rendered at identical dimensions across three quality tiers configured in next.config.ts images.qualities. Toggle Detail Zoom to inspect compression artifacts alongside live transfer size.",
+    "Same 1280 × 800 source resized to 640 × 400 across three quality tiers configured in next.config.ts images.qualities, rendered at raw pixel dimensions.",
   "image.quality.zoomOff": "1× Normal",
   "image.quality.zoomOn": "2.5× Detail Zoom",
   "image.quality.tierLow": "Low · quality=5",
@@ -518,7 +518,7 @@ export const zh: Record<MessageKey, string> = {
   "image.resize.eyebrow": "同图缩放效果对比",
   "image.resize.heading": "缩放对比（64px → 256px → 640px）",
   "image.resize.desc":
-    "使用同一张 1280 × 800 原图（847 KB PNG），固定 quality=75 输出三个目标宽度（高分屏下 next/image 会按 DPR 从 srcSet 选择 2× 档位）。可在「实际像素大小」和「同宽放大检视」间切换对比尺寸与清晰度。",
+    "使用同一张 1280 × 800 原图，固定 quality=75 输出三个目标宽度，按返回图片的真实像素尺寸直接渲染，不做 CSS 缩放。",
   "image.resize.modeActual": "实际像素大小 (1:1)",
   "image.resize.modeEqual": "同宽放大检视清晰度",
   "image.resize.tier1": "小图 · 64 × 40",
@@ -527,7 +527,7 @@ export const zh: Record<MessageKey, string> = {
   "image.quality.eyebrow": "同图质量压缩对比",
   "image.quality.heading": "质量对比（q=5 vs q=50 vs q=95）",
   "image.quality.desc":
-    "同一张图在相同尺寸下通过 next.config.ts images.qualities 对比三档压缩质量。可开启「2.5× 细节放大」并结合下方实时体积，直观观察画质与字节数变化。",
+    "同一张 1280 × 800 原图统一缩放为 640 × 400，通过 next.config.ts images.qualities 对比三档压缩质量，按真实像素尺寸直接渲染。",
   "image.quality.zoomOff": "1× 正常视图",
   "image.quality.zoomOn": "2.5× 细节放大",
   "image.quality.tierLow": "低质量 · quality=5",
