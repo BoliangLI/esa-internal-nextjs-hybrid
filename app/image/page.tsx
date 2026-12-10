@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 
 const REMOTE_IMAGE_URL =
   "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png";
-const STATIC_ORIGINAL_BYTES = 846722;
-const PUBLIC_ORIGINAL_BYTES = 853227;
+
+const RAW_IMG_STYLE = { width: "auto", height: "auto", maxWidth: "none" } as const;
 
 export default function ImageOptimizationPage() {
   return (
@@ -46,8 +46,8 @@ export default function ImageOptimizationPage() {
         </p>
       </header>
 
-      <section className="grid gap-6 lg:grid-cols-3">
-        <article className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+      <section className="space-y-6">
+        <article className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               <T k="image.card1.title" />
@@ -63,7 +63,7 @@ export default function ImageOptimizationPage() {
             <code className="font-mono">/_next/image</code>
             <T k="image.card1.desc3" />
           </p>
-          <div className="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10] flex items-center justify-center">
+          <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
             <Image
               id="img-remote"
               src={REMOTE_IMAGE_URL}
@@ -71,19 +71,13 @@ export default function ImageOptimizationPage() {
               width={502}
               height={493}
               quality={75}
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="h-full w-full object-cover"
+              style={RAW_IMG_STYLE}
             />
           </div>
-          <div className="mt-auto">
-            <ImageTelemetry
-              targetId="img-remote"
-              originalLabel="1004 × 986px · PNG"
-            />
-          </div>
+          <ImageTelemetry targetId="img-remote" />
         </article>
 
-        <article className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <article className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               <T k="image.card2.title" />
@@ -97,27 +91,22 @@ export default function ImageOptimizationPage() {
             <code className="font-mono">app/assets/static-architecture.png</code>
             <T k="image.card2.desc2" />
           </p>
-          <div className="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
             <Image
               id="img-static"
               src={staticArchitecture}
               alt="Statically imported architectural study optimized by Next.js"
               placeholder="blur"
+              width={640}
+              height={400}
               quality={75}
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="h-full w-full object-cover"
+              style={RAW_IMG_STYLE}
             />
           </div>
-          <div className="mt-auto">
-            <ImageTelemetry
-              targetId="img-static"
-              originalLabel="1280 × 800px · 847 KB PNG"
-              originalBytes={STATIC_ORIGINAL_BYTES}
-            />
-          </div>
+          <ImageTelemetry targetId="img-static" />
         </article>
 
-        <article className="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <article className="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               <T k="image.card3.title" />
@@ -131,7 +120,7 @@ export default function ImageOptimizationPage() {
             <code className="font-mono">/images/public-horizon.png</code>
             <T k="image.card3.desc2" />
           </p>
-          <div className="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <div className="mt-3 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
             <Image
               id="img-relative"
               src="/images/public-horizon.png"
@@ -139,17 +128,10 @@ export default function ImageOptimizationPage() {
               width={640}
               height={400}
               quality={75}
-              sizes="(max-width: 1024px) 100vw, 320px"
-              className="h-full w-full object-cover"
+              style={RAW_IMG_STYLE}
             />
           </div>
-          <div className="mt-auto">
-            <ImageTelemetry
-              targetId="img-relative"
-              originalLabel="1280 × 800px · 853 KB PNG"
-              originalBytes={PUBLIC_ORIGINAL_BYTES}
-            />
-          </div>
+          <ImageTelemetry targetId="img-relative" />
         </article>
       </section>
 
