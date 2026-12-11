@@ -13,12 +13,15 @@ export async function updateDemoTagAction(tag = "revalidate-demo") {
   };
 }
 
-export async function revalidateDemoPathAction(targetPath = "/revalidate") {
-  revalidatePath(targetPath);
+export async function revalidateDemoPathAction(
+  targetPath = "/revalidate",
+  type: "page" | "layout" = "page"
+) {
+  revalidatePath(targetPath, type);
   return {
     ok: true,
     method: "next/cache (Server Action)",
-    mode: "revalidatePath",
+    mode: type === "layout" ? "revalidatePath(layout)" : "revalidatePath(page)",
     target: targetPath,
     timestamp: new Date().toISOString(),
   };
