@@ -129,7 +129,7 @@ export function RevalidateWorkbench() {
           const res = await fetch(node.url, {
             method: "GET",
             cache: "no-store",
-            credentials: "same-origin",
+            credentials: "omit",
           });
           const text = await res.text();
           let generationId: string | null = null;
@@ -217,6 +217,7 @@ export function RevalidateWorkbench() {
     try {
       const res = await fetch(endpoint, {
         method: "POST",
+        credentials: "omit",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });

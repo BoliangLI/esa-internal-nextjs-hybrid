@@ -85,6 +85,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={["/isr", "/revalidate"].includes(item.href) ? false : null}
                 className={`whitespace-nowrap rounded-sm px-2 py-1 text-xs font-medium no-underline transition-colors ${
                   active
                     ? "bg-[var(--ink)] text-white"

@@ -28,6 +28,7 @@ export default function RevalidateLayout({
             <Link
               key={item.href}
               href={item.href}
+              prefetch={false}
               className="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[var(--ink)] no-underline transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               {item.label}

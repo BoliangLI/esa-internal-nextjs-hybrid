@@ -171,6 +171,7 @@ export default function HomePage() {
                     <td className="whitespace-nowrap px-4 py-3.5 text-right">
                       <Link
                         href={route.path}
+                        prefetch={["/isr", "/revalidate"].includes(route.path) ? false : null}
                         className="font-mono text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
                       >
                         <T k="home.matrix.open" />

@@ -41,7 +41,7 @@ export async function addNoteAction(
   const intent = String(formData.get("intent") ?? "add");
 
   if (intent === "clear") {
-    cookieStore.delete(COOKIE_NAME);
+    cookieStore.delete({ name: COOKIE_NAME, path: "/actions" });
     return {
       notes: [],
       messageCode: "cleared",
@@ -72,7 +72,7 @@ export async function addNoteAction(
   cookieStore.set(COOKIE_NAME, JSON.stringify(nextNotes), {
     httpOnly: true,
     sameSite: "lax",
-    path: "/",
+    path: "/actions",
     maxAge: 60 * 60 * 24,
   });
 
