@@ -62,7 +62,7 @@ export const en = {
     "Served from cache and automatically regenerated on the first request after 10 seconds.",
   "home.route.revalidate.mode": "Revalidate",
   "home.route.revalidate.summary":
-    "Refresh /revalidate by URL or Tag using the SDK or Webhook.",
+    "Refresh /revalidate by URL or Tag using the native API, SDK or Webhook.",
   "home.route.ssr.mode": "SSR",
   "home.route.ssr.summary":
     "Rendered on the server for every request with live headers, query params, and request ID.",
@@ -357,7 +357,7 @@ export const zh: Record<MessageKey, string> = {
     "优先从缓存返回，10 秒后由首次到达的请求自动触发后台重新生成。",
   "home.route.revalidate.mode": "按需刷新",
   "home.route.revalidate.summary":
-    "通过 SDK 或 Webhook，按 URL 或 Tag 刷新 /revalidate 页面。",
+    "通过框架原生 API、SDK 或 Webhook，按 URL 或 Tag 刷新 /revalidate 页面。",
   "home.route.ssr.mode": "SSR",
   "home.route.ssr.summary":
     "每次请求均在服务端实时渲染，展示实时请求头、查询参数与请求 ID。",

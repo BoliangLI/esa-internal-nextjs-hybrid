@@ -37,7 +37,7 @@ const ROUTES: Array<{
     path: "/revalidate",
     modeKey: "home.route.revalidate.mode",
     badgeClass: "bg-orange-50 text-orange-800 border-orange-200",
-    directive: "@alicloud-esa/functions + /__esa_revalidate",
+    directive: "next/cache + SDK + Webhook",
     summaryKey: "home.route.revalidate.summary",
   },
   {

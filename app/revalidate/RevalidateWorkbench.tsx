@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useLocale } from '../i18n/LocaleProvider';
-import { mountRefresh, HOOK, SDK } from './refreshDemo';
+import { mountRefresh, HOOK, NATIVE, SDK } from './refreshDemo';
 
 export function RevalidateWorkbench({ generationId, generatedAt }: { generationId: string; generatedAt: string }) {
   const { locale } = useLocale();
@@ -29,6 +29,7 @@ export function RevalidateWorkbench({ generationId, generatedAt }: { generationI
       </div>
       <label className="block text-sm font-medium">{isZh ? '调用方式' : 'Method'}
         <select className="mt-2 block w-full rounded-md border border-[var(--border)] bg-[var(--surface)] p-3 font-mono">
+          <option value="native">Next.js · next/cache</option>
           <option value="sdk">@alicloud-esa/functions</option>
           <option value="webhook">Webhook</option>
         </select>
@@ -42,9 +43,10 @@ export function RevalidateWorkbench({ generationId, generatedAt }: { generationI
           <pre className="mt-2 overflow-x-auto rounded-md bg-slate-100 p-3 text-xs text-slate-900">{HOOK}</pre>
         </details>
       </div>
-      <details data-sdk="" className="text-sm">
+      <details data-server="" className="text-sm">
         <summary className="cursor-pointer">{isZh ? '查看服务端代码' : 'Server code'}</summary>
-        <pre className="mt-2 overflow-x-auto rounded-md bg-slate-100 p-3 text-xs text-slate-900">{SDK}</pre>
+        <pre data-native="" className="mt-2 overflow-x-auto rounded-md bg-slate-100 p-3 text-xs text-slate-900">{NATIVE}</pre>
+        <pre data-sdk="" hidden className="mt-2 overflow-x-auto rounded-md bg-slate-100 p-3 text-xs text-slate-900">{SDK}</pre>
       </details>
       <div className="grid gap-3 sm:grid-cols-2">
         <button type="button" value="path" className="cursor-pointer rounded-md bg-blue-700 px-4 py-3 font-medium text-white hover:bg-blue-800 disabled:opacity-50">{isZh ? '按 URL 刷新' : 'Refresh by URL'}</button>
