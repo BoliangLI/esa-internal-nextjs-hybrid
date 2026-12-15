@@ -36,10 +36,12 @@ npx pcg serve --port 3000
 ## Refresh `/revalidate`
 
 The page has a 60-second TTL and one application tag, `revalidate-demo`.
-Choose **Refresh by URL** or **Refresh by Tag**. The page checks the same URL
-without cookies and displays the old and new generation IDs when they differ.
+Each method has its own card with **Refresh by URL** and **Refresh by Tag**.
+The page checks the same URL without cookies on load and during refresh.
+**Age** shows the latest response header in seconds, or `—` if absent.
+The active card shows the old and new generation IDs when they differ.
 
-- **Next.js · next/cache** (default) sends `POST /api/revalidate/next` with
+- **Next.js · next/cache** sends `POST /api/revalidate/next` with
   `{"mode":"path"}` or `{"mode":"tag"}`. The server calls
   `revalidatePath('/revalidate')` or `revalidateTag('revalidate-demo', { expire: 0 })`.
   Only the demo page and its tag can be invalidated. Protect this endpoint before production use.
