@@ -34,10 +34,11 @@ export async function POST(request: Request) {
   if (mode === "layout") {
     revalidatePath(targetPath, "layout");
   } else if (mode === "path") {
-    revalidatePath(targetPath, "page");
+    // Concrete URLs use their own cache tag. The "page" type targets a route pattern.
+    revalidatePath(targetPath);
   } else if (mode === "batch-paths") {
     for (const p of paths) {
-      revalidatePath(p, "page");
+      revalidatePath(p);
     }
   } else if (mode === "batch-tags") {
     for (const t of tags) {

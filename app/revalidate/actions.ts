@@ -17,7 +17,11 @@ export async function revalidateDemoPathAction(
   targetPath = "/revalidate",
   type: "page" | "layout" = "page"
 ) {
-  revalidatePath(targetPath, type);
+  if (type === "layout") {
+    revalidatePath(targetPath, "layout");
+  } else {
+    revalidatePath(targetPath);
+  }
   return {
     ok: true,
     method: "next/cache (Server Action)",

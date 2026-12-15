@@ -446,14 +446,14 @@ export function RevalidateWorkbench() {
               onClick={() =>
                 void invokeJson(
                   "next-page-beta",
-                  "next/cache · revalidatePath('/revalidate/beta', 'page')",
+                  "next/cache · revalidatePath('/revalidate/beta')",
                   "/api/revalidate/next",
                   { mode: "path", path: "/revalidate/beta" }
                 )
               }
               className="w-full cursor-pointer rounded-sm border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-left font-mono text-xs font-medium text-[var(--ink)] disabled:opacity-50"
             >
-              revalidatePath(&apos;/revalidate/beta&apos;, &apos;page&apos;)
+              revalidatePath(&apos;/revalidate/beta&apos;)
             </button>
             <button
               type="button"
