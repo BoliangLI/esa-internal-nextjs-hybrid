@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useLocale } from '../i18n/LocaleProvider';
 import { mountRefresh, HOOK, NATIVE, SDK } from './refreshDemo';
 
-export function RevalidateWorkbench({ generationId, generatedAt }: { generationId: string; generatedAt: string }) {
+export function RevalidateWorkbench({ generationId, generatedAt, dataId }: { dataId: string; generationId: string; generatedAt: string }) {
   const { locale } = useLocale();
   const isZh = locale === 'zh';
   const panel = useRef<HTMLElement>(null);
@@ -12,7 +12,7 @@ export function RevalidateWorkbench({ generationId, generatedAt }: { generationI
     if (panel.current) return mountRefresh(panel.current);
   }, []);
   return (
-    <section ref={panel} className="space-y-6" data-isr-generation-id={generationId} data-isr-generated-at={generatedAt}>
+    <section ref={panel} className="space-y-6" data-isr-generation-id={generationId} data-cache-data-id={dataId} data-isr-generated-at={generatedAt}>
       <header className="border-t-2 border-[var(--ink)] pt-5">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">{isZh ? '按需刷新' : 'On-demand revalidation'}</h1>

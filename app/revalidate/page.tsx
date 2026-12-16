@@ -6,12 +6,12 @@ export const revalidate = 60;
 
 // A tagged read associates this route with the same business tag.
 const getDemo = unstable_cache(
-  async () => 'revalidate-demo',
+  async () => crypto.randomUUID().slice(0, 8),
   ['revalidate-demo'],
   { tags: ['revalidate-demo'], revalidate: 60 }
 );
 
 export default async function RevalidatePage() {
-  await getDemo();
-  return <RevalidateWorkbench generationId={crypto.randomUUID().slice(0, 8)} generatedAt={new Date().toISOString()} />;
+  const dataId = await getDemo();
+  return <RevalidateWorkbench dataId={dataId} generationId={crypto.randomUUID().slice(0, 8)} generatedAt={new Date().toISOString()} />;
 }
