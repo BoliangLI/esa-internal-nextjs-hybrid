@@ -3,8 +3,6 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { T } from "../i18n/LocaleProvider";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "SSR · Server-Side Rendering",
 };
@@ -48,7 +46,7 @@ export default async function SsrPage({ searchParams }: SsrPageProps) {
             <T k="ssr.badge" />
           </span>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
-            export const dynamic = &quot;force-dynamic&quot;
+            await headers()
           </span>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]">

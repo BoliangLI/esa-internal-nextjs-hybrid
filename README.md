@@ -9,9 +9,9 @@ A hybrid rendering reference template built with Next.js 16 (App Router) and Rea
 | `/` | SSG | Static overview and route matrix |
 | `/routing` | App Router / RSC | Dynamic Server Component with links to `/routing/redirect` (307), `/routing/rewrite` (next.config) and `/routing/proxy` (origin Proxy forwards a request header and sets the X-Next-Demo-Proxy response header) |
 | `/pages-ssr` | Pages Router | Submit a query and compare the server-generated request ID across responses from `getServerSideProps` |
-| `/ssg` | SSG | `export const dynamic = "force-static"` |
-| `/isr` | ISR | `export const revalidate = 10` (time-based revalidation) |
-| `/ssr` | SSR | `export const dynamic = "force-dynamic"`, async `headers()` and `searchParams` |
+| `/ssg` | SSG | Static prerender without request-time data |
+| `/isr` | ISR | `use cache` and `cacheLife({ revalidate: 10 })` (time-based revalidation) |
+| `/ssr` | SSR | Suspense with async `headers()` and `searchParams` |
 | `/streaming` | Streaming | Staggered async Server Components wrapped in React `<Suspense>` |
 | `/image` | Image | `next/image` (`/_next/image`) proxied to ESA PCG image optimization |
 | `/api-demo` | API Routes | Interactive client workbench for `GET /api/time` and `POST /api/echo` |
@@ -35,7 +35,10 @@ npx pcg serve --port 3000
 
 ## Refresh `/revalidate`
 
-The page has a 60-second TTL and one application tag, `revalidate-demo`.
+With `cacheComponents` enabled, the server components use `"use cache"` and
+`cacheLife` for a 60-second revalidation interval. The main and shared pages
+declare `cacheTag("revalidate-demo")`. The control uses a separate tag.
+Each page shows its own render ID and reads a cached data ID.
 Each method has its own card with **Refresh by URL** and **Refresh by Tag**.
 While visible, the page checks the same URL without cookies on load and every
 2 seconds. It checks immediately when you return to the tab. Manual refresh

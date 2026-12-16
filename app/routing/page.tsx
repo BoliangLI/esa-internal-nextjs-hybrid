@@ -1,8 +1,6 @@
 import { T } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/messages";
 
-export const dynamic = "force-dynamic";
-
 const routes: Array<[string, MessageKey]> = [
   ["/routing", "routing.direct"],
   ["/routing/redirect", "routing.redirect"],

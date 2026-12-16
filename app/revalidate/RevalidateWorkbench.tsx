@@ -20,7 +20,7 @@ export function RevalidateWorkbench({ generationId, generatedAt, dataId }: { dat
         </div>
         <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">{isZh ? '任选一种方式，按 URL 或 Tag 刷新当前页面。页面重新生成后，生成 ID 会自动更新。' : 'Refresh this page by URL or tag. The generation ID changes when the page is rebuilt.'}</p>
       </header>
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--border)] sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--border)] sm:grid-cols-5">
         <div className="min-w-0 bg-[var(--surface)] p-4">
           <dt className="text-xs text-[var(--ink-muted)]">URL</dt>
           <dd className="mt-1.5 break-all font-mono text-sm font-medium">/revalidate</dd>
@@ -32,6 +32,10 @@ export function RevalidateWorkbench({ generationId, generatedAt, dataId }: { dat
         <div className="bg-[var(--surface)] p-4">
           <dt className="text-xs text-[var(--ink-muted)]">{isZh ? '生成 ID' : 'Generation ID'}</dt>
           <dd data-current-id="" className="mt-1.5 font-mono text-sm font-semibold text-[var(--accent)]">{generationId}</dd>
+        </div>
+        <div className="bg-[var(--surface)] p-4">
+          <dt className="text-xs text-[var(--ink-muted)]">{isZh ? '数据 ID' : 'Data ID'}</dt>
+          <dd data-current-data-id="" className="mt-1.5 font-mono text-sm font-semibold">{dataId}</dd>
         </div>
         <div className="bg-[var(--surface)] p-4">
           <dt className="text-xs text-[var(--ink-muted)]">Age</dt>

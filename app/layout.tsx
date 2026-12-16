@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import "./globals.css";
 import { SiteHeader } from "./components/SiteHeader";
 import { LocaleProvider, T } from "./i18n/LocaleProvider";
@@ -23,7 +24,7 @@ export default function RootLayout({
         <LocaleProvider>
           <SiteHeader />
           <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:px-8 sm:py-12">
-            {children}
+            <Suspense fallback={null}>{children}</Suspense>
           </main>
           <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
             <div className="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">

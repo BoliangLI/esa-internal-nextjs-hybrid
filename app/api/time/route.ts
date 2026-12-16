@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
-
 export async function GET(request: NextRequest) {
   const label = request.nextUrl.searchParams.get("label") ?? "default";
   const requestId = crypto.randomUUID().slice(0, 8);

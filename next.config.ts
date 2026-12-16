@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  cacheComponents: true,
   poweredByHeader: false,
   async redirects() {
     return [{ source: "/routing/redirect", destination: "/routing?via=redirect", permanent: false }];

@@ -1,15 +1,12 @@
-import { unstable_cache } from 'next/cache';
-
-export const revalidate = 60;
-
-const snapshot = unstable_cache(
-  async () => crypto.randomUUID().slice(0, 8),
-  ['revalidate-control'],
-  { tags: ['revalidate-control'], revalidate: 60 }
-);
+import { cacheLife, cacheTag } from 'next/cache';
+import { readSnapshot } from '../revalidate/snapshot';
 
 export default async function ScopePage() {
-  const dataId = await snapshot();
+  'use cache';
+  cacheLife({ revalidate: 60, expire: 600 });
+  cacheTag('revalidate-control');
+
+  const dataId = await readSnapshot('revalidate-control');
   const id = crypto.randomUUID().slice(0, 8);
   return (
     <section className="space-y-4 border-t-2 pt-5" data-isr-generation-id={id} data-cache-data-id={dataId}>

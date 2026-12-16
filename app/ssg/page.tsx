@@ -3,14 +3,13 @@ import { ElapsedClock } from "../components/ElapsedClock";
 import { T } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/messages";
 
-export const dynamic = "force-static";
-
 export const metadata: Metadata = {
   title: "SSG · Static Site Generation",
 };
 
+const generatedAt = new Date().toISOString();
+
 export default function SsgPage() {
-  const generatedAt = new Date().toISOString();
   const buildId = `ssg-${generatedAt.slice(11, 19).replaceAll(":", "")}`;
 
   const buildFacts: Array<{
@@ -21,7 +20,7 @@ export default function SsgPage() {
   }> = [
     {
       fieldKey: "ssg.fact.config.field",
-      value: 'export const dynamic = "force-static"',
+      value: 'Static prerender',
       noteKey: "ssg.fact.config.note",
     },
     {
@@ -44,7 +43,7 @@ export default function SsgPage() {
             <T k="ssg.badge" />
           </span>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
-            export const dynamic = &quot;force-static&quot;
+            Static prerender
           </span>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]">

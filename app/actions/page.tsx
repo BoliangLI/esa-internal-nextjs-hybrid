@@ -4,8 +4,6 @@ import { T } from "../i18n/LocaleProvider";
 import { ActionsWorkbench } from "./ActionsWorkbench";
 import type { NoteEntry } from "./note-actions";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Server Actions · Cookie Persistence",
 };

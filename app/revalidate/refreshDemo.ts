@@ -7,7 +7,12 @@ async function readSnapshot(signal: AbortSignal, path = '/revalidate') {
     throw new Error('Cannot read the cached page');
   }
   const age = response.headers.get('age');
-  return { id: page.dataset.isrGenerationId, age: age && /^\d+$/.test(age) ? age + 's' : '—' };
+  return {
+    id: page.dataset.isrGenerationId,
+    dataId: page.dataset.cacheDataId,
+    generatedAt: page.dataset.isrGeneratedAt,
+    age: age && /^\d+$/.test(age) ? age + 's' : '—',
+  };
 }
 
 export function mountRefresh(root: HTMLElement) {
@@ -17,6 +22,7 @@ export function mountRefresh(root: HTMLElement) {
   const buttons = root.querySelectorAll('button');
   const cards = root.querySelectorAll<HTMLElement>('[data-method]');
   const currentId = root.querySelector('[data-current-id]')!;
+  const currentDataId = root.querySelector('[data-current-data-id]')!;
   const currentAge = root.querySelector('[data-age]')!;
   const text = (en: string, zh: string) => document.documentElement.lang.startsWith('zh') ? zh : en;
 
@@ -63,6 +69,10 @@ export function mountRefresh(root: HTMLElement) {
     const snapshot = await readSnapshot(requestSignal);
     if (!requestSignal.aborted) {
       currentId.textContent = snapshot.id;
+      currentDataId.textContent = snapshot.dataId ?? '—';
+      root.dataset.isrGenerationId = snapshot.id;
+      root.dataset.cacheDataId = snapshot.dataId ?? '';
+      root.dataset.isrGeneratedAt = snapshot.generatedAt ?? '';
       currentAge.textContent = snapshot.age;
     }
     return snapshot.id;

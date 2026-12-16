@@ -3,8 +3,6 @@ import { QuickApiProbe } from "./components/QuickApiProbe";
 import { T } from "./i18n/LocaleProvider";
 import type { MessageKey } from "./i18n/messages";
 
-export const dynamic = "force-static";
-
 const ROUTES: Array<{
   path: string;
   modeKey: MessageKey;
@@ -23,28 +21,28 @@ const ROUTES: Array<{
     path: "/ssg",
     modeKey: "home.route.ssg.mode",
     badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
-    directive: 'dynamic = "force-static"',
+    directive: 'Static prerender',
     summaryKey: "home.route.ssg.summary",
   },
   {
     path: "/isr",
     modeKey: "home.route.isr.mode",
     badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-    directive: "revalidate = 10",
+    directive: "use cache · cacheLife({ revalidate: 10 })",
     summaryKey: "home.route.isr.summary",
   },
   {
     path: "/revalidate",
     modeKey: "home.route.revalidate.mode",
     badgeClass: "bg-orange-50 text-orange-800 border-orange-200",
-    directive: "next/cache + SDK + Webhook",
+    directive: "use cache · cacheTag · SDK · Webhook",
     summaryKey: "home.route.revalidate.summary",
   },
   {
     path: "/ssr",
     modeKey: "home.route.ssr.mode",
     badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
-    directive: 'dynamic = "force-dynamic"',
+    directive: 'await headers()',
     summaryKey: "home.route.ssr.summary",
   },
   {
@@ -77,8 +75,9 @@ const ROUTES: Array<{
   },
 ];
 
+const builtAt = new Date().toISOString();
+
 export default function HomePage() {
-  const builtAt = new Date().toISOString();
 
   return (
     <div className="space-y-10">

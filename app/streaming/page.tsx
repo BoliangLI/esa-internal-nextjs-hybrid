@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { T } from "../i18n/LocaleProvider";
 import type { MessageKey } from "../i18n/messages";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Streaming · Progressive React Suspense",
@@ -108,7 +107,8 @@ function StageSkeleton({
   );
 }
 
-export default function StreamingPage() {
+export default async function StreamingPage() {
+  await connection();
   const shellStartMs = Date.now();
   const shellIso = new Date(shellStartMs).toISOString();
 

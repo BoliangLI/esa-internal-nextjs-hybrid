@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import { ElapsedClock } from "../components/ElapsedClock";
 import { T } from "../i18n/LocaleProvider";
 import { IsrHeadersInspector } from "./IsrHeadersInspector";
-
-export const revalidate = 10;
 
 export const metadata: Metadata = {
   title: "ISR · Incremental Static Regeneration",
 };
 
-export default function IsrPage() {
+export default async function IsrPage() {
+  "use cache";
+  cacheLife({ revalidate: 10, expire: 600 });
   const generatedAt = new Date().toISOString();
   const generationId = crypto.randomUUID().slice(0, 8);
 
@@ -21,7 +22,7 @@ export default function IsrPage() {
             <T k="isr.badge" />
           </span>
           <span className="font-mono text-xs text-[var(--ink-muted)]">
-            export const revalidate = 10
+            {"use cache · cacheLife({ revalidate: 10 })"}
           </span>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]">
