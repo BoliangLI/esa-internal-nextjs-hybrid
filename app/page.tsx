@@ -80,9 +80,9 @@ const builtAt = new Date().toISOString();
 export default function HomePage() {
 
   return (
-    <div className="space-y-10">
-      <section className="border-t-2 border-[var(--ink)] pt-6">
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
+    <div className="framework-home space-y-10">
+      <section className="hero">
+        <div className="hero-kicker">
           <span>
             <T k="home.kicker.platform" />
           </span>
@@ -91,22 +91,19 @@ export default function HomePage() {
             <T k="home.kicker.reference" />
           </span>
         </div>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)] sm:text-3xl">
+        <h1>
           <T k="home.title" />
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        <p>
           <T k="home.description" />
         </p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border)] pt-4 font-mono text-xs text-[var(--ink-muted)]">
-          <span>
-            <T k="home.meta.indexMode" />
-          </span>
-          <span>
-            <T k="home.meta.builtUtc" vars={{ builtAt }} />
-          </span>
-          <span>
-            <T k="home.meta.framework" />
-          </span>
+        <div className="hero-actions">
+          <a href="#matrix-heading">
+            <T k="hero.routes" /> <span aria-hidden="true">↓</span>
+          </a>
+          <Link href="/ssr">
+            <T k="hero.ssr" /> <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </section>
 
@@ -181,6 +178,18 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div className="build-details">
+          <span>
+            <T k="home.meta.indexMode" />
+          </span>
+          <span>
+            <T k="home.meta.builtUtc" vars={{ builtAt }} />
+          </span>
+          <span>
+            <T k="home.meta.framework" />
+          </span>
         </div>
       </section>
 

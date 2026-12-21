@@ -38,8 +38,10 @@ export const en = {
   "footer.stack": "App Router · React 19 · Next.js 16",
 
   // Overview Page (/)
-  "home.kicker.platform": "ALIBABA CLOUD ESA PAGES",
-  "home.kicker.reference": "HYBRID RENDERING REFERENCE",
+  "home.kicker.platform": "ESA Pages",
+  "home.kicker.reference": "Hybrid rendering",
+  "hero.routes": "Explore routes",
+  "hero.ssr": "Try SSR",
   "home.title": "ESA Next.js Hybrid Rendering Template",
   "home.description":
     "A minimal verification workbench built with Next.js 16 App Router and React 19. Each route isolates one rendering strategy so you can inspect timestamps, cache windows, HTTP streaming, API Route Handlers, and Server Actions independently.",
@@ -333,8 +335,10 @@ export const zh: Record<MessageKey, string> = {
   "footer.stack": "App Router · React 19 · Next.js 16",
 
   // Overview Page (/)
-  "home.kicker.platform": "阿里云 ESA PAGES",
-  "home.kicker.reference": "混合渲染参考模板",
+  "home.kicker.platform": "ESA Pages",
+  "home.kicker.reference": "混合渲染",
+  "hero.routes": "浏览路由",
+  "hero.ssr": "体验 SSR",
   "home.title": "ESA Next.js 混合渲染模板",
   "home.description":
     "基于 Next.js 16 App Router 与 React 19 构建的极简验证工作台。每个路由独立隔离一种渲染策略，方便逐项检查时间戳、缓存窗口、HTTP 流式传输、API 路由处理器与 Server Actions。",
